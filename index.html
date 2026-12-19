@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="dark scroll-smooth">
 <head>
-    <meta name="clave-site-verification" content="f7vcbpwchxzib56ihrc2">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="google-adsense-account" content="ca-pub-3887881536679109">
@@ -69,6 +68,9 @@
         .corner-glow-br {
             background: radial-gradient(circle at 100% 100%, rgba(245, 158, 11, 0.20) 0%, rgba(245, 158, 11, 0.04) 35%, transparent 65%);
         }
+        .salon-ambient-glow {
+            background: radial-gradient(circle at 50% 45%, rgba(217, 70, 239, 0.16) 0%, rgba(126, 34, 206, 0.07) 45%, transparent 72%);
+        }
         .reveal {
             opacity: 0;
             transform: translateY(24px);
@@ -84,6 +86,13 @@
         .card-hover:hover {
             transform: translateY(-5px);
             box-shadow: 0 20px 45px -15px rgba(245, 158, 11, 0.18);
+        }
+        .salon-card-hover {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .salon-card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px -15px rgba(217, 70, 239, 0.24);
         }
     </style>
 </head>
@@ -249,45 +258,45 @@
                 </p>
             </div>
 
-            <!-- Option 2: Full-Width Final Design + Floating Picture-in-Picture Sketch Card -->
+            <!-- Interactive Hero Stage (Starts on Concept Sketch -> Click PiP to Reveal Final Design) -->
             <div class="relative max-w-4xl mx-auto">
                 <div class="hidden sm:flex w-14 h-10 rounded-2xl bg-[#FF0000] items-center justify-center shadow-[0_10px_30px_rgba(255,0,0,0.4)] absolute -top-4 -right-4 rotate-12 z-20 pointer-events-none">
                     <div class="w-0 h-0 border-t-[7px] border-t-transparent border-l-[12px] border-l-white border-b-[7px] border-b-transparent ml-1"></div>
                 </div>
 
                 <div class="relative aspect-video rounded-3xl overflow-hidden bg-black border border-brand-border hover:border-brand-amber shadow-[0_25px_70px_rgba(245,158,11,0.16)] transition-colors group">
-                    <!-- Main Stage Image -->
+                    <!-- Main Stage Image (Starts with Concept Sketch) -->
                     <img id="yt-hero-img"
-                         src="https://lh3.googleusercontent.com/d/1zpRZytNVsMWIRiUxBUgUI04FqoF4cvgE=w1600"
-                         alt="Final YouTube Thumbnail Design"
-                         onclick="openLightboxByIndex(9)"
+                         src="https://lh3.googleusercontent.com/d/1Hy5O5dSxYS-_jNjkmS6LTjdu7HFGVEta=w1600"
+                         alt="Concept Sketch"
+                         onclick="openActiveHeroLightbox()"
                          class="w-full h-full object-cover cursor-zoom-in transition-transform duration-500 group-hover:scale-[1.01]">
 
                     <!-- Top-Left Active Stage Badge -->
                     <div id="yt-hero-badge" class="absolute top-3 left-3 sm:top-5 sm:left-5 bg-brand-black/85 backdrop-blur-md text-brand-amber font-mono text-[10px] sm:text-xs px-3 py-1 rounded-full border border-brand-border pointer-events-none">
-                        FINAL DESIGN • 16:9
+                        CONCEPT SKETCH • WIREFRAME
                     </div>
 
                     <!-- Top-Right Zoom Button -->
                     <button type="button"
-                            onclick="openLightboxByIndex(9)"
+                            onclick="openActiveHeroLightbox()"
                             aria-label="Zoom full resolution"
                             class="absolute top-3 right-3 sm:top-5 sm:right-5 w-9 h-9 rounded-full bg-brand-black/80 hover:bg-brand-amber text-brand-white hover:text-brand-black border border-brand-border flex items-center justify-center transition-colors">
                         <i data-lucide="zoom-in" class="w-4 h-4"></i>
                     </button>
 
-                    <!-- Floating Picture-in-Picture Card (Click to Swap Sketch <-> Final) -->
+                    <!-- Floating Picture-in-Picture Card (Starts with Final Design -> Click to Swap) -->
                     <button type="button"
                             onclick="swapHeroSketch(event)"
                             title="Click to swap Sketch and Final Design"
                             class="group/pip absolute bottom-3 left-3 sm:bottom-5 sm:left-5 w-32 sm:w-52 aspect-video rounded-xl sm:rounded-2xl overflow-hidden bg-brand-surface border-2 border-brand-amber shadow-[0_14px_35px_rgba(0,0,0,0.9)] -rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-300 text-left z-10">
                         <img id="yt-pip-img"
-                             src="https://lh3.googleusercontent.com/d/1Hy5O5dSxYS-_jNjkmS6LTjdu7HFGVEta=w1600"
-                             alt="Concept Sketch"
+                             src="https://lh3.googleusercontent.com/d/1zpRZytNVsMWIRiUxBUgUI04FqoF4cvgE=w1600"
+                             alt="Final YouTube Thumbnail Design"
                              class="w-full h-full object-cover">
                         <div class="absolute inset-x-0 bottom-0 px-2 py-1 sm:px-2.5 sm:py-1.5 bg-gradient-to-t from-black/95 via-black/75 to-transparent flex items-center justify-between">
                             <span id="yt-pip-label" class="font-mono text-[9px] sm:text-[10px] font-semibold text-brand-amber uppercase tracking-wider">
-                                Concept Sketch
+                                Final Design
                             </span>
                             <i data-lucide="repeat" class="w-3 h-3 text-brand-white group-hover/pip:rotate-180 transition-transform duration-300"></i>
                         </div>
@@ -295,8 +304,8 @@
                 </div>
             </div>
 
-            <!-- 4-Column Thumbnail Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Symmetrical 2x2 Thumbnail Grid (No Duplicate Orphan Card) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
                 <article class="card-hover group bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-amber overflow-hidden cursor-zoom-in flex flex-col"
                          onclick="openLightboxByIndex(0)">
                     <div class="aspect-video bg-black overflow-hidden">
@@ -343,173 +352,298 @@
                 </article>
 
                 <article class="card-hover group bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-amber overflow-hidden cursor-zoom-in flex flex-col"
-                         onclick="openLightboxByIndex(9)">
+                         onclick="openLightboxByIndex(16)">
                     <div class="aspect-video bg-black overflow-hidden">
-                        <img src="https://lh3.googleusercontent.com/d/1zpRZytNVsMWIRiUxBUgUI04FqoF4cvgE=w1600"
-                             alt="Flagship CTR Packaging"
+                        <img src="https://lh3.googleusercontent.com/d/1Ead1m2dKWtj8DZ-pbWZOvMUNNlhl7VsZ=w1600"
+                             alt="Bold Narrative Packaging"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-4 flex-1">
                         <div class="flex items-center justify-between gap-2">
-                            <h3 class="font-bold text-sm text-brand-white group-hover:text-brand-amber transition-colors">Flagship CTR Packaging</h3>
-                            <span class="font-mono text-[10px] text-brand-amber shrink-0">TOP PICK</span>
+                            <h3 class="font-bold text-sm text-brand-white group-hover:text-brand-amber transition-colors">Bold Narrative Packaging</h3>
+                            <span class="font-mono text-[10px] text-brand-amber shrink-0">16:9</span>
                         </div>
                     </div>
                 </article>
+            </div>
+
+            <!-- Documentary & Storytelling Series -->
+            <div class="space-y-4 pt-2">
+                <div class="flex items-center justify-between border-b border-brand-border/70 pb-3">
+                    <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-amber">
+                        Documentary &amp; Storytelling
+                    </span>
+                    <span class="font-mono text-[11px] text-brand-muted">
+                        07 Designs • 16:9
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    <article class="card-hover group bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-amber overflow-hidden cursor-zoom-in flex flex-col"
+                             onclick="openLightboxByIndex(17)">
+                        <div class="aspect-video bg-black overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/d/1o6GG911jA5mo7cYr-cVYCv7tohh-9GMa=w1600"
+                                 alt="Documentary Story Concept I"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-sm text-brand-white group-hover:text-brand-amber transition-colors">Documentary Story Concept I</h3>
+                                <span class="font-mono text-[10px] text-brand-amber shrink-0">DOCUMENTARY</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card-hover group bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-amber overflow-hidden cursor-zoom-in flex flex-col"
+                             onclick="openLightboxByIndex(18)">
+                        <div class="aspect-video bg-black overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/d/1EI7w4B3nRLP2kv8f4kC0RDv5Fvq9mbXM=w1600"
+                                 alt="Documentary Story Concept II"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-sm text-brand-white group-hover:text-brand-amber transition-colors">Documentary Story Concept II</h3>
+                                <span class="font-mono text-[10px] text-brand-amber shrink-0">DOCUMENTARY</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card-hover group bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-amber overflow-hidden cursor-zoom-in flex flex-col"
+                             onclick="openLightboxByIndex(19)">
+                        <div class="aspect-video bg-black overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/d/1q-TUwDEAAWAHtjRgGbiuriGzIm5tCvcF=w1600"
+                                 alt="Documentary Story Concept III"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-sm text-brand-white group-hover:text-brand-amber transition-colors">Documentary Story Concept III</h3>
+                                <span class="font-mono text-[10px] text-brand-amber shrink-0">DOCUMENTARY</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card-hover group bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-amber overflow-hidden cursor-zoom-in flex flex-col"
+                             onclick="openLightboxByIndex(20)">
+                        <div class="aspect-video bg-black overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/d/1Igz5k4UCpIZ2w1BMMWqk9RNh2MTtwcmz=w1600"
+                                 alt="Documentary Story Concept IV"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-sm text-brand-white group-hover:text-brand-amber transition-colors">Documentary Story Concept IV</h3>
+                                <span class="font-mono text-[10px] text-brand-amber shrink-0">DOCUMENTARY</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card-hover group bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-amber overflow-hidden cursor-zoom-in flex flex-col"
+                             onclick="openLightboxByIndex(21)">
+                        <div class="aspect-video bg-black overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/d/1k0OnLrvmM6iD1fYd4wbnVz6z_cvZpQoz=w1600"
+                                 alt="Documentary Story Concept V"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-sm text-brand-white group-hover:text-brand-amber transition-colors">Documentary Story Concept V</h3>
+                                <span class="font-mono text-[10px] text-brand-amber shrink-0">DOCUMENTARY</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card-hover group bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-amber overflow-hidden cursor-zoom-in flex flex-col"
+                             onclick="openLightboxByIndex(22)">
+                        <div class="aspect-video bg-black overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/d/1e_Mf0pyH6LHx3f-N1g1t8ZxgdIcpSNJ1=w1600"
+                                 alt="Documentary Story Concept VI"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-sm text-brand-white group-hover:text-brand-amber transition-colors">Documentary Story Concept VI</h3>
+                                <span class="font-mono text-[10px] text-brand-amber shrink-0">DOCUMENTARY</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card-hover group bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-amber overflow-hidden cursor-zoom-in flex flex-col sm:col-span-2 sm:max-w-md sm:mx-auto w-full"
+                             onclick="openLightboxByIndex(23)">
+                        <div class="aspect-video bg-black overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/d/13MJTnrCTp1uu8SyEOqayyUlldru4C4-c=w1600"
+                                 alt="Documentary Story Concept VII"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-sm text-brand-white group-hover:text-brand-amber transition-colors">Documentary Story Concept VII</h3>
+                                <span class="font-mono text-[10px] text-brand-amber shrink-0">DOCUMENTARY</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- SECTION 02: SOCIAL MEDIA CAMPAIGN -->
     <section id="social" class="reveal relative py-20 sm:py-28 corner-glow-tl border-b border-brand-border">
-        <div class="max-w-5xl mx-auto px-5 sm:px-6 space-y-12">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <div class="lg:col-span-5 space-y-6">
+        <div class="max-w-5xl mx-auto px-5 sm:px-6 space-y-20">
+            <!-- Campaign 01: Taem Bakery (True 01 | 02 | 03 Sequence + Unobstructed Artwork) -->
+            <div class="space-y-12">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div>
                         <span class="font-script text-5xl sm:text-6xl text-brand-white block -mb-3">Social Media</span>
                         <h2 class="font-display font-bold text-4xl sm:text-5xl text-brand-amber leading-[1.05] tracking-tight">
                             Campaign
                         </h2>
                         <p class="text-sm sm:text-base text-brand-muted mt-3">
-                            Creative designs for digital brand promotion.
+                            Creative designs for digital brand promotion — Taem Bakery 3-post grid.
                         </p>
                     </div>
+                    <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-brand-amber">
+                        Campaign 01 • 3-Post Sequence
+                    </span>
+                </div>
 
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="card-hover group relative aspect-[4/5] rounded-2xl overflow-hidden bg-brand-surface border border-brand-border hover:border-brand-amber cursor-zoom-in"
+                <!-- 3-Column Sequential Grid (01 -> 02 -> 03) with Clean Footer Captions -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <article class="card-hover group bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-amber overflow-hidden cursor-zoom-in flex flex-col"
                              onclick="openLightboxByIndex(3)">
+                        <div class="aspect-[4/5] bg-black overflow-hidden">
                             <img src="https://lh3.googleusercontent.com/d/1YwW2znUQ5MyxSqwd47niQAzQ4Uj00z9y=w1200"
                                  onerror="this.onerror=null; this.src='INFO POST.jpg';"
                                  alt="Educational Info Post"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-brand-black via-brand-black/80 to-transparent">
-                                <p class="font-mono text-[10px] text-brand-amber">01 • AWARENESS</p>
-                                <p class="font-bold text-xs text-brand-white truncate">Educational Info Post</p>
-                            </div>
                         </div>
+                        <div class="p-4 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-mono text-[10px] text-brand-amber block">01 • AWARENESS</span>
+                                <h3 class="font-bold text-sm text-brand-white group-hover:text-brand-amber transition-colors">Educational Info Post</h3>
+                            </div>
+                            <i data-lucide="zoom-in" class="w-4 h-4 text-brand-muted group-hover:text-brand-amber transition-colors shrink-0"></i>
+                        </div>
+                    </article>
 
-                        <div class="card-hover group relative aspect-[4/5] rounded-2xl overflow-hidden bg-brand-surface border border-brand-border hover:border-brand-amber cursor-zoom-in"
+                    <article class="card-hover group bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-amber overflow-hidden cursor-zoom-in flex flex-col"
+                             onclick="openLightboxByIndex(4)">
+                        <div class="aspect-[4/5] bg-black overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/d/1hxh5SjJfafXw7fa7UaxJBTyhwaLPnFrH=w1200"
+                                 onerror="this.onerror=null; this.src='Taem product post.jpg';"
+                                 alt="Taem Product Spotlight"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-mono text-[10px] text-brand-amber block">02 • CONSIDERATION</span>
+                                <h3 class="font-bold text-sm text-brand-white group-hover:text-brand-amber transition-colors">Taem Product Spotlight</h3>
+                            </div>
+                            <i data-lucide="zoom-in" class="w-4 h-4 text-brand-muted group-hover:text-brand-amber transition-colors shrink-0"></i>
+                        </div>
+                    </article>
+
+                    <article class="card-hover group bg-brand-surface rounded-2xl border border-brand-border hover:border-brand-amber overflow-hidden cursor-zoom-in flex flex-col"
                              onclick="openLightboxByIndex(5)">
+                        <div class="aspect-[4/5] bg-black overflow-hidden">
                             <img src="https://lh3.googleusercontent.com/d/1_B14dS-UEZcHUeYGlURFDhMzDMuELgm8=w1200"
                                  onerror="this.onerror=null; this.src='Taem special offer post.jpg';"
                                  alt="Special Offer Promo"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-brand-black via-brand-black/80 to-transparent">
-                                <p class="font-mono text-[10px] text-brand-amber">03 • CONVERSION</p>
-                                <p class="font-bold text-xs text-brand-white truncate">Special Offer Promo</p>
-                            </div>
                         </div>
-                    </div>
+                        <div class="p-4 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-mono text-[10px] text-brand-amber block">03 • CONVERSION</span>
+                                <h3 class="font-bold text-sm text-brand-white group-hover:text-brand-amber transition-colors">Special Offer Promo</h3>
+                            </div>
+                            <i data-lucide="zoom-in" class="w-4 h-4 text-brand-muted group-hover:text-brand-amber transition-colors shrink-0"></i>
+                        </div>
+                    </article>
                 </div>
 
-                <div class="lg:col-span-7">
-                    <div class="card-hover group relative aspect-[4/5] max-w-md mx-auto lg:ml-auto rounded-3xl overflow-hidden bg-brand-surface border border-brand-border hover:border-brand-amber shadow-[0_20px_60px_rgba(245,158,11,0.14)] cursor-zoom-in"
-                         onclick="openLightboxByIndex(4)">
-                        <img src="https://lh3.googleusercontent.com/d/1hxh5SjJfafXw7fa7UaxJBTyhwaLPnFrH=w1200"
-                             onerror="this.onerror=null; this.src='Taem product post.jpg';"
-                             alt="Taem Product Spotlight"
-                             class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
-                        <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-brand-black via-brand-black/75 to-transparent flex items-center justify-between">
+                <!-- Taem Bakery: Idea to Final Design Breakdown -->
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                        <div>
+                            <span class="font-script text-4xl text-brand-white block -mb-2">Idea to</span>
+                            <h3 class="font-display font-bold text-2xl sm:text-3xl text-brand-amber tracking-tight">
+                                Final Design
+                            </h3>
+                        </div>
+                        <span class="font-mono text-[11px] text-brand-muted uppercase tracking-wider">
+                            Paper Wireframe → 3-Post Seamless Grid
+                        </span>
+                    </div>
+
+                    <div class="card-hover group relative rounded-3xl overflow-hidden bg-brand-surface border border-brand-border hover:border-brand-amber cursor-zoom-in shadow-[0_20px_60px_rgba(245,158,11,0.12)]"
+                         onclick="openLightboxByIndex(6)">
+                        <img src="https://lh3.googleusercontent.com/d/1tJwDdBrY0WBGKOFE0X4lI8l27JQhpwCH=w1600"
+                             alt="Idea to Design — Pencil Sketch to Taem Bakery 3-Panel Grid"
+                             class="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-500">
+                        <div class="absolute top-3 left-3 sm:top-4 sm:left-4 bg-brand-black/85 backdrop-blur-md text-brand-amber font-mono text-[10px] sm:text-xs px-3 py-1 rounded-full border border-brand-border">
+                            SKETCH → FINAL EXECUTION
+                        </div>
+                        <span class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-9 h-9 rounded-full bg-brand-amber text-brand-black flex items-center justify-center shadow-lg">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campaign 02: Heaven Luxury Beauty Salon (Equal Pair with Unobstructed Artwork) -->
+            <div class="relative pt-14 border-t border-brand-border/80 salon-ambient-glow rounded-3xl">
+                <div class="text-center max-w-xl mx-auto mb-10 space-y-2">
+                    <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-fuchsia-400 block">
+                        Campaign 02 • Brand Promotion
+                    </span>
+                    <div class="inline-flex flex-wrap items-baseline justify-center gap-2">
+                        <span class="font-script text-4xl sm:text-5xl text-brand-white">Heaven Luxury</span>
+                        <h3 class="font-display font-bold text-3xl sm:text-4xl tracking-tight bg-gradient-to-r from-fuchsia-300 via-fuchsia-400 to-purple-400 bg-clip-text text-transparent">
+                            Beauty Salon
+                        </h3>
+                    </div>
+                    <p class="text-sm text-brand-muted">
+                        Coordinated weekend service menu and promotional offer pair.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-3xl mx-auto">
+                    <article class="salon-card-hover group bg-brand-surface rounded-3xl overflow-hidden border border-brand-border hover:border-fuchsia-400 shadow-[0_20px_50px_rgba(217,70,239,0.14)] cursor-zoom-in flex flex-col"
+                             onclick="openLightboxByIndex(11)">
+                        <div class="aspect-[4/5] bg-black overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/d/1yLlP_wmSQXtblbjHDa21l6HP0DJrDY99=w1200"
+                                 alt="Heaven Luxury Beauty Salon — Our Services Post"
+                                 class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
+                        </div>
+                        <div class="p-4 sm:p-5 flex items-center justify-between gap-2">
                             <div>
-                                <span class="font-mono text-xs text-brand-amber">02 • CONSIDERATION</span>
-                                <h3 class="font-bold text-base text-brand-white">Taem Product Spotlight</h3>
+                                <span class="font-mono text-[11px] text-fuchsia-400 block">01 • SERVICES MENU</span>
+                                <h4 class="font-bold text-sm sm:text-base text-brand-white group-hover:text-fuchsia-300 transition-colors">Our Services</h4>
                             </div>
-                            <span class="w-9 h-9 rounded-full bg-brand-amber text-brand-black flex items-center justify-center">
+                            <span class="w-9 h-9 rounded-full bg-fuchsia-500/15 group-hover:bg-fuchsia-500 text-fuchsia-300 group-hover:text-brand-white flex items-center justify-center transition-colors shrink-0">
                                 <i data-lucide="zoom-in" class="w-4 h-4"></i>
                             </span>
                         </div>
-                    </div>
-                </div>
-            </div>
+                    </article>
 
-            <!-- Heaven Luxury Beauty Salon: Same Asymmetric Split Style + Brand Gradient Glow (Before Idea to Design) -->
-            <div class="relative rounded-3xl p-6 sm:p-10 border border-fuchsia-500/25 overflow-hidden"
-                 style="background: radial-gradient(circle at 0% 0%, rgba(217, 70, 239, 0.24) 0%, rgba(88, 28, 135, 0.14) 45%, rgba(17, 17, 19, 0.95) 100%);">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                    <div class="lg:col-span-5 space-y-6">
-                        <div>
-                            <span class="font-script text-4xl sm:text-5xl text-brand-white block -mb-2">Heaven Luxury</span>
-                            <h3 class="font-display font-bold text-3xl sm:text-4xl leading-[1.05] tracking-tight bg-gradient-to-r from-fuchsia-300 via-fuchsia-400 to-purple-400 bg-clip-text text-transparent">
-                                Beauty Salon
-                            </h3>
-                            <p class="text-sm text-brand-muted mt-2">
-                                Weekend service menu &amp; promotional campaign.
-                            </p>
-                        </div>
-
-                        <div class="card-hover group relative aspect-[4/5] max-w-xs rounded-2xl overflow-hidden bg-brand-surface border border-fuchsia-500/30 hover:border-fuchsia-400 cursor-zoom-in shadow-[0_15px_40px_rgba(217,70,239,0.18)]"
-                             onclick="openLightboxByIndex(10)">
-                            <img src="https://lh3.googleusercontent.com/d/1yLlP_wmSQXtblbjHDa21l6HP0DJrDY99=w1200"
-                                 alt="Heaven Luxury Beauty Salon — Our Services Post"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-brand-black via-brand-black/80 to-transparent">
-                                <p class="font-mono text-[10px] text-fuchsia-400">01 • SERVICES MENU</p>
-                                <p class="font-bold text-xs text-brand-white truncate">Heaven — Our Services</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7">
-                        <div class="card-hover group relative aspect-[4/5] max-w-md mx-auto lg:ml-auto rounded-3xl overflow-hidden bg-brand-surface border border-fuchsia-500/35 hover:border-fuchsia-400 shadow-[0_20px_60px_rgba(217,70,239,0.22)] cursor-zoom-in"
-                             onclick="openLightboxByIndex(11)">
+                    <article class="salon-card-hover group bg-brand-surface rounded-3xl overflow-hidden border border-brand-border hover:border-fuchsia-400 shadow-[0_20px_50px_rgba(217,70,239,0.14)] cursor-zoom-in flex flex-col"
+                             onclick="openLightboxByIndex(12)">
+                        <div class="aspect-[4/5] bg-black overflow-hidden">
                             <img src="https://lh3.googleusercontent.com/d/1iirk1btSeQkFH4YalalaWfxwGK7A22ER=w1200"
                                  alt="Heaven Luxury Beauty Salon — 20% Off Weekend Promo"
                                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
-                            <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-brand-black via-brand-black/75 to-transparent flex items-center justify-between">
-                                <div>
-                                    <span class="font-mono text-xs text-fuchsia-400">02 • WEEKEND PROMO</span>
-                                    <h4 class="font-bold text-base text-brand-white">Heaven — 20% Off Offer</h4>
-                                </div>
-                                <span class="w-9 h-9 rounded-full bg-fuchsia-500 text-brand-white flex items-center justify-center">
-                                    <i data-lucide="zoom-in" class="w-4 h-4"></i>
-                                </span>
-                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Idea to Design: Sketch -> Final 3-Panel Grid Breakdown -->
-            <div class="pt-4 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                    <div>
-                        <span class="font-script text-4xl text-brand-white block -mb-2">Idea to</span>
-                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-brand-amber tracking-tight">
-                            Final Design
-                        </h3>
-                    </div>
-                    <span class="font-mono text-[11px] text-brand-muted uppercase tracking-wider">
-                        Paper Wireframe → 3-Post Seamless Grid
-                    </span>
-                </div>
-
-                <div class="card-hover group relative rounded-3xl overflow-hidden bg-brand-surface border border-brand-border hover:border-brand-amber cursor-zoom-in shadow-[0_20px_60px_rgba(245,158,11,0.12)]"
-                     onclick="openLightboxByIndex(6)">
-                    <img src="https://lh3.googleusercontent.com/d/1tJwDdBrY0WBGKOFE0X4lI8l27JQhpwCH=w1600"
-                         alt="Idea to Design — Pencil Sketch to Taem Bakery 3-Panel Grid"
-                         class="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-500">
-                    <div class="absolute top-3 left-3 sm:top-4 sm:left-4 bg-brand-black/85 backdrop-blur-md text-brand-amber font-mono text-[10px] sm:text-xs px-3 py-1 rounded-full border border-brand-border">
-                        SKETCH → FINAL EXECUTION
-                    </div>
-                    <span class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-9 h-9 rounded-full bg-brand-amber text-brand-black flex items-center justify-center shadow-lg">
-                        <i data-lucide="zoom-in" class="w-4 h-4"></i>
-                    </span>
-                </div>
-            </div>
-
-            <!-- Simple Testimonial Section -->
-            <div class="pt-4 space-y-4">
-                <h3 class="font-display font-bold text-2xl sm:text-3xl text-brand-amber tracking-tight text-center">
-                    Testimonial
-                </h3>
-
-                <div class="max-w-md mx-auto">
-                    <div class="card-hover group relative rounded-2xl overflow-hidden bg-brand-surface border border-brand-border hover:border-brand-amber cursor-zoom-in shadow-xl"
-                         onclick="openLightboxByIndex(8)">
-                        <img src="https://lh3.googleusercontent.com/d/1VWI-PTFB_7fzosS9NQoLutKdC6ggHKgy=w1200"
-                             alt="Testimonial"
-                             class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
-                    </div>
+                        <div class="p-4 sm:p-5 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-mono text-[11px] text-fuchsia-400 block">02 • WEEKEND PROMO</span>
+                                <h4 class="font-bold text-sm sm:text-base text-brand-white group-hover:text-fuchsia-300 transition-colors">20% Off Offer</h4>
+                            </div>
+                            <span class="w-9 h-9 rounded-full bg-fuchsia-500/15 group-hover:bg-fuchsia-500 text-fuchsia-300 group-hover:text-brand-white flex items-center justify-center transition-colors shrink-0">
+                                <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </article>
                 </div>
             </div>
         </div>
@@ -520,16 +654,24 @@
         <div class="max-w-5xl mx-auto px-5 sm:px-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-6">
-                    <div class="card-hover group relative aspect-[4/5] max-w-md mx-auto rounded-3xl overflow-hidden bg-brand-surface border border-brand-border hover:border-brand-amber shadow-[0_20px_60px_rgba(245,158,11,0.14)] cursor-zoom-in"
-                         onclick="openLightboxByIndex(7)">
-                        <img src="https://lh3.googleusercontent.com/d/16xetqjkj_ye-JscC5URr4ectfg5D5qd3=w1400"
-                             onerror="this.onerror=null; this.src='Bole buna.jpg';"
-                             alt="Bole Buna Grand Opening Poster"
-                             class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
-                        <div class="absolute top-4 left-4 bg-brand-black/85 backdrop-blur-md text-brand-amber font-mono text-xs px-3 py-1 rounded-full border border-brand-border">
-                            CLIENT: BOLE BUNA
+                    <article class="card-hover group max-w-md mx-auto rounded-3xl overflow-hidden bg-brand-surface border border-brand-border hover:border-brand-amber shadow-[0_20px_60px_rgba(245,158,11,0.14)] cursor-zoom-in flex flex-col"
+                             onclick="openLightboxByIndex(7)">
+                        <div class="aspect-[4/5] bg-black overflow-hidden">
+                            <img src="https://lh3.googleusercontent.com/d/16xetqjkj_ye-JscC5URr4ectfg5D5qd3=w1400"
+                                 onerror="this.onerror=null; this.src='Bole buna.jpg';"
+                                 alt="Bole Buna Grand Opening Poster"
+                                 class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">
                         </div>
-                    </div>
+                        <div class="p-4 sm:p-5 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-mono text-[11px] text-brand-amber uppercase block">Client • Bole Buna</span>
+                                <h3 class="font-bold text-sm sm:text-base text-brand-white group-hover:text-brand-amber transition-colors">Grand Opening Launch Poster</h3>
+                            </div>
+                            <span class="w-9 h-9 rounded-full bg-brand-amber/15 group-hover:bg-brand-amber text-brand-amber group-hover:text-brand-black flex items-center justify-center transition-colors shrink-0">
+                                <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </article>
                 </div>
 
                 <div class="lg:col-span-6 space-y-5">
@@ -555,6 +697,29 @@
                             WhatsApp
                         </a>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENT TESTIMONIAL SECTION -->
+    <section id="testimonial" class="reveal relative py-16 sm:py-24 border-b border-brand-border">
+        <div class="max-w-5xl mx-auto px-5 sm:px-6 space-y-6">
+            <div class="text-center space-y-1">
+                <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-brand-muted block">
+                    Client Feedback
+                </span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-brand-amber tracking-tight">
+                    Testimonial
+                </h2>
+            </div>
+
+            <div class="max-w-md mx-auto">
+                <div class="card-hover group relative rounded-2xl overflow-hidden bg-brand-surface border border-brand-border hover:border-brand-amber cursor-zoom-in shadow-xl"
+                     onclick="openLightboxByIndex(8)">
+                    <img src="https://lh3.googleusercontent.com/d/1VWI-PTFB_7fzosS9NQoLutKdC6ggHKgy=w1200"
+                         alt="Testimonial"
+                         class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
                 </div>
             </div>
         </div>
@@ -673,73 +838,145 @@
                 src: 'https://lh3.googleusercontent.com/d/1GkEzsv7RNm10tfJF7nnVQARFaeiTY96H=w1600',
                 fallback: 'https://lh3.googleusercontent.com/d/1GkEzsv7RNm10tfJF7nnVQARFaeiTY96H=w1200',
                 title: 'Curiosity Hook Concept (16:9)',
-                meta: '01 / 12 • YouTube Thumbnail'
+                meta: '01 / 21 • YouTube Thumbnail'
             },
             {
                 src: 'https://lh3.googleusercontent.com/d/1JB6u33lUsttVmrSy7Tf-DB-aBJqBhjrM=w1600',
                 fallback: 'https://lh3.googleusercontent.com/d/1JB6u33lUsttVmrSy7Tf-DB-aBJqBhjrM=w1200',
                 title: 'Visual Contrast Packaging (16:9)',
-                meta: '02 / 12 • YouTube Thumbnail'
+                meta: '02 / 21 • YouTube Thumbnail'
             },
             {
                 src: 'https://lh3.googleusercontent.com/d/1Xc1mXHrHd9ZTyEQw1-i34C6_s2beFRfV=w1600',
                 fallback: 'https://lh3.googleusercontent.com/d/1Xc1mXHrHd9ZTyEQw1-i34C6_s2beFRfV=w1200',
                 title: 'High-Contrast Story Visual (16:9)',
-                meta: '03 / 12 • YouTube Thumbnail'
+                meta: '03 / 21 • YouTube Thumbnail'
             },
             {
                 src: 'https://lh3.googleusercontent.com/d/1YwW2znUQ5MyxSqwd47niQAzQ4Uj00z9y=w1200',
                 fallback: 'INFO POST.jpg',
                 title: 'Taem — 01 Educational Info Post (1080×1350)',
-                meta: '04 / 12 • Social Media Campaign'
+                meta: '04 / 21 • Social Media Campaign'
             },
             {
                 src: 'https://lh3.googleusercontent.com/d/1hxh5SjJfafXw7fa7UaxJBTyhwaLPnFrH=w1200',
                 fallback: 'Taem product post.jpg',
                 title: 'Taem — 02 Product Spotlight (1080×1350)',
-                meta: '05 / 12 • Social Media Campaign'
+                meta: '05 / 21 • Social Media Campaign'
             },
             {
                 src: 'https://lh3.googleusercontent.com/d/1_B14dS-UEZcHUeYGlURFDhMzDMuELgm8=w1200',
                 fallback: 'Taem special offer post.jpg',
                 title: 'Taem — 03 Special Offer Promo (1080×1350)',
-                meta: '06 / 12 • Social Media Campaign'
+                meta: '06 / 21 • Social Media Campaign'
             },
             {
                 src: 'https://lh3.googleusercontent.com/d/1tJwDdBrY0WBGKOFE0X4lI8l27JQhpwCH=w1600',
                 fallback: 'https://lh3.googleusercontent.com/d/1tJwDdBrY0WBGKOFE0X4lI8l27JQhpwCH=w1200',
                 title: 'Taem Bakery — Pencil Sketch to Final 3-Panel Grid',
-                meta: '07 / 12 • Social Media Campaign'
+                meta: '07 / 21 • Social Media Campaign'
             },
             {
                 src: 'https://lh3.googleusercontent.com/d/16xetqjkj_ye-JscC5URr4ectfg5D5qd3=w1400',
                 fallback: 'Bole buna.jpg',
                 title: 'Bole Buna — Launch Poster',
-                meta: '08 / 12 • Launch Poster'
+                meta: '08 / 21 • Launch Poster'
             },
             {
                 src: 'https://lh3.googleusercontent.com/d/1VWI-PTFB_7fzosS9NQoLutKdC6ggHKgy=w1400',
                 fallback: 'https://lh3.googleusercontent.com/d/1VWI-PTFB_7fzosS9NQoLutKdC6ggHKgy=w1200',
                 title: 'Testimonial',
-                meta: '09 / 12'
+                meta: '09 / 21 • Client Feedback'
+            },
+            {
+                src: 'https://lh3.googleusercontent.com/d/1Hy5O5dSxYS-_jNjkmS6LTjdu7HFGVEta=w1600',
+                fallback: 'https://lh3.googleusercontent.com/d/1Hy5O5dSxYS-_jNjkmS6LTjdu7HFGVEta=w1200',
+                title: 'Concept Sketch — YouTube Thumbnail Wireframe (16:9)',
+                meta: '10 / 21 • YouTube Thumbnail'
             },
             {
                 src: 'https://lh3.googleusercontent.com/d/1zpRZytNVsMWIRiUxBUgUI04FqoF4cvgE=w1600',
                 fallback: 'https://lh3.googleusercontent.com/d/1zpRZytNVsMWIRiUxBUgUI04FqoF4cvgE=w1200',
                 title: 'Flagship CTR Packaging (16:9)',
-                meta: '10 / 12 • YouTube Thumbnail'
+                meta: '11 / 21 • YouTube Thumbnail'
             },
             {
                 src: 'https://lh3.googleusercontent.com/d/1yLlP_wmSQXtblbjHDa21l6HP0DJrDY99=w1600',
                 fallback: 'https://lh3.googleusercontent.com/d/1yLlP_wmSQXtblbjHDa21l6HP0DJrDY99=w1200',
                 title: 'Heaven Luxury Beauty Salon — Our Services (1080×1350)',
-                meta: '11 / 12 • Social Media Campaign'
+                meta: '12 / 21 • Social Media Campaign'
             },
             {
                 src: 'https://lh3.googleusercontent.com/d/1iirk1btSeQkFH4YalalaWfxwGK7A22ER=w1600',
                 fallback: 'https://lh3.googleusercontent.com/d/1iirk1btSeQkFH4YalalaWfxwGK7A22ER=w1200',
                 title: 'Heaven Luxury Beauty Salon — 20% Off Weekend Promo (1080×1350)',
-                meta: '12 / 12 • Social Media Campaign'
+                meta: '13 / 21 • Social Media Campaign'
+            },
+            {
+                src: 'https://lh3.googleusercontent.com/d/1gR8_tbo5xvNis7ZHvpzBgtCfQwx4AoLa=w1600',
+                fallback: 'https://lh3.googleusercontent.com/d/1gR8_tbo5xvNis7ZHvpzBgtCfQwx4AoLa=w1200',
+                title: 'Automotive Showcase I (16:9)',
+                meta: '14 / 21 • Car Niche YouTube Thumbnail'
+            },
+            {
+                src: 'https://lh3.googleusercontent.com/d/1zCKbKfyBMr42tH3wLZNZuuCU_9lk18-F=w1600',
+                fallback: 'https://lh3.googleusercontent.com/d/1zCKbKfyBMr42tH3wLZNZuuCU_9lk18-F=w1200',
+                title: 'Automotive Showcase II (16:9)',
+                meta: '15 / 21 • Car Niche YouTube Thumbnail'
+            },
+            {
+                src: 'https://lh3.googleusercontent.com/d/1t8fb-CCvX-UDy3Vpbzlsr0lKV3D46yao=w1600',
+                fallback: 'https://lh3.googleusercontent.com/d/1t8fb-CCvX-UDy3Vpbzlsr0lKV3D46yao=w1200',
+                title: 'Automotive Showcase III (16:9)',
+                meta: '16 / 21 • Car Niche YouTube Thumbnail'
+            },
+            {
+                src: 'https://lh3.googleusercontent.com/d/1Ead1m2dKWtj8DZ-pbWZOvMUNNlhl7VsZ=w1600',
+                fallback: 'https://lh3.googleusercontent.com/d/1Ead1m2dKWtj8DZ-pbWZOvMUNNlhl7VsZ=w1200',
+                title: 'Bold Narrative Packaging (16:9)',
+                meta: '17 / 21 • YouTube Thumbnail'
+            },
+            {
+                src: 'https://lh3.googleusercontent.com/d/1o6GG911jA5mo7cYr-cVYCv7tohh-9GMa=w1600',
+                fallback: 'https://lh3.googleusercontent.com/d/1o6GG911jA5mo7cYr-cVYCv7tohh-9GMa=w1200',
+                title: 'Documentary Story Concept I (16:9)',
+                meta: '18 / 21 • Documentary YouTube Thumbnail'
+            },
+            {
+                src: 'https://lh3.googleusercontent.com/d/1EI7w4B3nRLP2kv8f4kC0RDv5Fvq9mbXM=w1600',
+                fallback: 'https://lh3.googleusercontent.com/d/1EI7w4B3nRLP2kv8f4kC0RDv5Fvq9mbXM=w1200',
+                title: 'Documentary Story Concept II (16:9)',
+                meta: '19 / 21 • Documentary YouTube Thumbnail'
+            },
+            {
+                src: 'https://lh3.googleusercontent.com/d/1q-TUwDEAAWAHtjRgGbiuriGzIm5tCvcF=w1600',
+                fallback: 'https://lh3.googleusercontent.com/d/1q-TUwDEAAWAHtjRgGbiuriGzIm5tCvcF=w1200',
+                title: 'Documentary Story Concept III (16:9)',
+                meta: '20 / 21 • Documentary YouTube Thumbnail'
+            },
+            {
+                src: 'https://lh3.googleusercontent.com/d/1Igz5k4UCpIZ2w1BMMWqk9RNh2MTtwcmz=w1600',
+                fallback: 'https://lh3.googleusercontent.com/d/1Igz5k4UCpIZ2w1BMMWqk9RNh2MTtwcmz=w1200',
+                title: 'Documentary Story Concept IV (16:9)',
+                meta: '21 / 24 • Documentary YouTube Thumbnail'
+            },
+            {
+                src: 'https://lh3.googleusercontent.com/d/1k0OnLrvmM6iD1fYd4wbnVz6z_cvZpQoz=w1600',
+                fallback: 'https://lh3.googleusercontent.com/d/1k0OnLrvmM6iD1fYd4wbnVz6z_cvZpQoz=w1200',
+                title: 'Documentary Story Concept V (16:9)',
+                meta: '22 / 24 • Documentary YouTube Thumbnail'
+            },
+            {
+                src: 'https://lh3.googleusercontent.com/d/1e_Mf0pyH6LHx3f-N1g1t8ZxgdIcpSNJ1=w1600',
+                fallback: 'https://lh3.googleusercontent.com/d/1e_Mf0pyH6LHx3f-N1g1t8ZxgdIcpSNJ1=w1200',
+                title: 'Documentary Story Concept VI (16:9)',
+                meta: '23 / 24 • Documentary YouTube Thumbnail'
+            },
+            {
+                src: 'https://lh3.googleusercontent.com/d/13MJTnrCTp1uu8SyEOqayyUlldru4C4-c=w1600',
+                fallback: 'https://lh3.googleusercontent.com/d/13MJTnrCTp1uu8SyEOqayyUlldru4C4-c=w1200',
+                title: 'Documentary Story Concept VII (16:9)',
+                meta: '24 / 24 • Documentary YouTube Thumbnail'
             }
         ];
 
@@ -785,7 +1022,11 @@
             if (e.key === 'ArrowLeft') navigateLightbox(-1);
         });
 
-        let showingSketchHero = false;
+        let showingSketchHero = true;
+        function openActiveHeroLightbox() {
+            openLightboxByIndex(showingSketchHero ? 9 : 10);
+        }
+
         function swapHeroSketch(event) {
             if (event) event.stopPropagation();
             const heroImg = document.getElementById('yt-hero-img');
@@ -799,12 +1040,16 @@
             showingSketchHero = !showingSketchHero;
             if (showingSketchHero) {
                 heroImg.src = sketchSrc;
+                heroImg.alt = 'Concept Sketch';
                 pipImg.src = finalSrc;
+                pipImg.alt = 'Final YouTube Thumbnail Design';
                 heroBadge.textContent = 'CONCEPT SKETCH • WIREFRAME';
                 pipLabel.textContent = 'Final Design';
             } else {
                 heroImg.src = finalSrc;
+                heroImg.alt = 'Final YouTube Thumbnail Design';
                 pipImg.src = sketchSrc;
+                pipImg.alt = 'Concept Sketch';
                 heroBadge.textContent = 'FINAL DESIGN • 16:9';
                 pipLabel.textContent = 'Concept Sketch';
             }
